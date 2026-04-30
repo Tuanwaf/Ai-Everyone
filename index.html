@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI+ Everyone™ Exam Practice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans" x-data="quizApp()">
+    <script src="questions-data-claude.js"></script>
+
+    <header class="bg-indigo-800 text-white shadow-lg sticky top-0 z-50 p-4">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-xl font-bold">AI+ Everyone™ Exam Simulator</h1>
+            <nav class="flex space-x-2 mt-3 md:mt-0">
+                <template x-for="s in [1, 2, 3]">
+                    <button @click="currentSet = s" 
+                        :class="currentSet === s ? 'bg-white text-indigo-800' : 'bg-indigo-700 hover:bg-indigo-600'"
+                        class="px-4 py-2 rounded font-bold transition" x-text="'Set ' + s"></button>
+                </template>
+                <button @click="resetAll()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded font-bold ml-4 transition">Reset All</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto py-8 px-4 max-w-5xl">
+        <div class="bg-white p-6 rounded-xl shadow-sm mb-8 border border-gray-200">
+            <div class="flex justify-between items-end mb-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800" x-text="'Exam Practice: Set ' + currentSet"></h2>
+                    <p class="text-gray-500 text-sm">Target: 50 Questions per Set</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-3xl font-black text-indigo-600" x-text="getCorrectCount()"></span>
+                    <span class="text-gray-400 font-bold" x-text="' / ' + filteredQuestions().length"></span>
+                </div>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-green-500 h-3 rounded-full transition-all duration-500" :style="`width: ${calculateProgress()}%`"></div>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <template x-for="(q, idx) in filteredQuestions()" :key="q.id">
+                <div class="bg-white rounded-2xl shadow-md border-l-8 transition-all duration-300 overflow-hidden"
+                     :class="getQuestionContainerClass(q)">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="flex-1 p-8 min-w-0">
+                            <div class="flex justify-between mb-4">
+                                <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase" x-text="q.module"></span>
+                                <span class="text-gray-300 font-bold" x-text="'#' + (idx + 1)"></span>
+                            </div>
+
+                            <h3 class="text-xl font-semibold text-gray-900 mb-6" x-text="q.text"></h3>
+
+                            <div class="grid gap-3">
+                                <template x-for="(opt, key) in q.options" :key="key">
+                                    <label class="relative flex items-center p-4 border-2 rounded-xl cursor-pointer transition-all group"
+                                           :class="getOptionClass(q, key)">
+                                        
+                                        <input type="radio" 
+                                               :name="'set'+currentSet+'q'+q.id" 
+                                               :disabled="q.answered"
+                                               @change="handleAnswer(q, key)"
+                                               class="hidden">
+                                        
+                                        <div class="w-6 h-6 border-2 rounded-full flex items-center justify-center mr-4 shrink-0 transition"
+                                             :class="getRadioCircleClass(q, key)">
+                                            <div class="w-2 h-2 rounded-full bg-white" x-show="q.userAnswer === key"></div>
+                                        </div>
+
+                                        <span class="text-gray-700 font-medium" x-text="key + ') ' + opt"></span>
+
+                                        <template x-if="q.answered && key === q.correct">
+                                            <span class="ml-auto text-green-600 font-bold">CORRECT</span>
+                                        </template>
+                                    </label>
+                                </template>
+                            </div>
+                            <div x-show="q.answered && q.explanation" x-cloak class="mt-4 p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                                <p class="text-sm font-semibold text-indigo-800 mb-1">Why this answer?</p>
+                                <p class="text-gray-700 text-sm leading-relaxed" x-text="q.explanation"></p>
+                            </div>
+                        </div>
+                        <div x-show="q.answered" x-cloak class="w-full lg:w-80 shrink-0 border-t lg:border-t-0 lg:border-l border-gray-200 bg-amber-50/80 p-5">
+                            <p class="text-sm font-semibold text-amber-900 mb-3">Why the other options are wrong</p>
+                            <div class="space-y-3">
+                                <template x-for="(opt, key) in q.options" :key="'wrong'+key">
+                                    <div x-show="key !== q.correct" class="text-sm">
+                                        <p class="font-medium text-amber-800" x-text="key + ') ' + opt"></p>
+                                        <p class="text-gray-600 mt-0.5 leading-snug" x-text="(q.whyWrong && q.whyWrong[key]) || 'This option is not the correct answer for this question.'"></p>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </main>
+
+    <script>
+        function quizApp() {
+            return {
+                currentSet: 1,
+                questions: (window.quizQuestions || []).map(q => ({
+                    ...q,
+                    // Ensure reactive defaults even when source data omits these keys.
+                    answered: Boolean(q.answered),
+                    userAnswer: q.userAnswer ?? null
+                })),
+
+                filteredQuestions() {
+                    return this.questions.filter(q => q.set === this.currentSet);
+                },
+
+                handleAnswer(q, choice) {
+                    if (q.answered) return;
+                    q.userAnswer = choice;
+                    q.answered = true;
+                },
+
+                getQuestionContainerClass(q) {
+                    if (!q.answered) return 'border-transparent';
+                    return q.userAnswer === q.correct ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50';
+                },
+
+                getOptionClass(q, key) {
+                    if (!q.answered) return 'border-gray-200 hover:border-indigo-300 hover:bg-indigo-50';
+                    if (key === q.correct) return 'border-green-500 bg-green-100 text-green-900';
+                    if (q.userAnswer === key && key !== q.correct) return 'border-red-500 bg-red-100 text-red-900';
+                    return 'border-gray-100 opacity-50 cursor-not-allowed';
+                },
+
+                getRadioCircleClass(q, key) {
+                    if (!q.answered) return 'border-gray-300';
+                    if (key === q.correct) return 'border-green-600 bg-green-600';
+                    if (q.userAnswer === key) return 'border-red-600 bg-red-600';
+                    return 'border-gray-200';
+                },
+
+                calculateProgress() {
+                    const setQs = this.filteredQuestions();
+                    const answered = setQs.filter(q => q.answered).length;
+                    return (answered / setQs.length) * 100;
+                },
+
+                getCorrectCount() {
+                    return this.filteredQuestions().filter(q => q.answered && q.userAnswer === q.correct).length;
+                },
+
+                resetAll() {
+                    if(confirm("Are you sure? This will clear all progress across all 2 sets.")) {
+                        this.questions.forEach(q => {
+                            q.answered = false;
+                            q.userAnswer = null;
+                        });
+                        this.currentSet = 1;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
