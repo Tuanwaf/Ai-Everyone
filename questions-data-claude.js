@@ -2220,6 +2220,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Integrate the model with all 350 stores simultaneously so real production data can accelerate learning during the holiday peak."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "In a high-pressure, fragile-systems environment, defining scope with clear acceptance criteria and guardrails limits blast radius. Deploying broadly without validated data quality or overrides converts a modelling problem into a business continuity risk.",
       "whyWrong": {
         "A": "",
@@ -2240,6 +2242,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Remove the model from production and return to fully manual underwriting to eliminate all algorithmic bias risk."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Feature-blindness does not prevent bias when proxy variables encode protected characteristics. Variables like Zip Code can act as stand-ins for race, producing discriminatory outcomes without explicitly including protected attributes. The fix is to audit and adjust these proxies.",
       "whyWrong": {
         "A": "Accepting disparate impact as statistical efficiency is both an ethical failure and a legal liability under fair lending regulations.",
@@ -2260,6 +2264,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Switch immediately to a different vendor offering a smaller, more specialized clinical model to eliminate hallucinations."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "In life-safety environments, AI hallucinations — confident but false outputs — pose direct patient harm risk. Human-in-the-loop oversight ensures every summary is validated before clinical action, regardless of vendor accuracy claims.",
       "whyWrong": {
         "A": "Vendor benchmarks are measured on general datasets, not clinical safety scenarios. A 1% error rate on discharge summaries could directly harm patients.",
@@ -2280,6 +2286,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Launch Pilot B as a Proof of Concept to demonstrate a successful AI workflow, build internal capability, and establish credibility for the higher-stakes Pilot A."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The AI for Everyone framework prioritizes Quick Wins — high data readiness, low complexity projects — as the first step. Demonstrating success with Pilot B builds internal AI culture, validates the process, and creates the stakeholder confidence needed to tackle ambitious projects like Pilot A.",
       "whyWrong": {
         "A": "Starting with low data readiness on a high-visibility project often results in public failure, which destroys AI funding and credibility for future initiatives.",
@@ -2300,6 +2308,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Expand the fraud operations team to manually review every transaction flagged by the model before any card is blocked."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Precision measures how many of the model's fraud flags are actually fraud. When False Positives are causing operational harm, the team must tune the model toward higher Precision, accepting a modest reduction in Recall as a trade-off.",
       "whyWrong": {
         "A": "",
@@ -2320,6 +2330,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Lower the loan approval confidence threshold to compensate for the declining F1-score without retraining."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "A PSI above 0.25 is a critical signal that the current input data has drifted significantly from the distribution the model was trained on. Combined with high feature drift on a key variable and a declining F1-score, the only correct remedy is retraining on recent data.",
       "whyWrong": {
         "A": "Hardware upgrades do not address statistical drift. The model is making poor predictions because the data has changed, not because inference is slow.",
@@ -2340,6 +2352,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The 10 False Negatives — patients with cancer who are told they are healthy — represent a direct patient safety failure that cannot be tolerated in clinical deployment."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "In medical screening, False Negatives are the most dangerous error class. A patient with malignancy who is cleared goes home untreated. While False Positives cause stress and cost, they lead to additional testing — not missed treatment. The surgeon's primary clinical concern is always the undetected disease.",
       "whyWrong": {
         "A": "Statistical tolerance is irrelevant when the consequence of a False Negative is an untreated cancer. Clinical safety standards are not percentage-based in the same way as business metrics.",
@@ -2360,6 +2374,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Level 4 — the company can now begin reducing human oversight as systems reach optimization maturity."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Ten successful but siloed pilots with no shared infrastructure is the hallmark of Level 2. The transition to Level 3 requires organizational alignment — common tools, shared data standards, and centralized governance — not more pilots or advanced automation.",
       "whyWrong": {
         "A": "Level 4 requires mastery of Level 3 first. Skipping centralization leads to optimized silos, not an optimized organization.",
@@ -2380,6 +2396,8 @@ const AI_EVERYONE_SET1 = [
         "D": "They are self-aware systems that continuously rewrite their own objectives based on changing business context and user feedback."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "All commercial AI today is Narrow AI (ANI) — highly specialized models that perform well within a defined scope but cannot transfer intelligence to other tasks. A route optimizer cannot forecast inventory, and a forecasting model cannot answer general analytical questions.",
       "whyWrong": {
         "A": "",
@@ -2400,6 +2418,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Temperature adjusts the balance between output predictability and creative variation by altering token probability distribution; a lower setting is appropriate where factual accuracy is critical."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Temperature mathematically adjusts how the model samples from its probability distribution over possible next tokens. Low temperature makes outputs more deterministic and factual (safer for customer service). High temperature increases creativity but also error rate — as shown by the 14% inaccuracy at 0.9.",
       "whyWrong": {
         "A": "Temperature has no effect on inference speed. Latency is determined by model size, hardware, and request volume — not the sampling parameter.",
@@ -2420,6 +2440,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Retrieval-Augmented Generation (RAG) — supplementing model outputs with real-time external knowledge to improve factual grounding."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "RLHF is the process of collecting human preference rankings between model outputs and using those rankings to train a reward model, which then guides further fine-tuning. It is the primary technique used to align large language models with safety and helpfulness objectives.",
       "whyWrong": {
         "A": "Supervised fine-tuning uses labeled input-output pairs, not human preference comparisons between competing outputs. It does not incorporate the reward signal that defines RLHF.",
@@ -2440,6 +2462,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Grant each regional team full autonomy over their data decisions to minimize cross-border compliance complexity."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Data governance is the foundational framework of policies and controls that ensure data is accurate, legally obtained, securely managed, and ethically used across the AI lifecycle. Without it, any amount of additional data collection or consolidation will perpetuate the same compliance violations.",
       "whyWrong": {
         "A": "More third-party data without governance still carries consent, quality, and compliance risks — it expands the problem rather than solving it.",
@@ -2460,6 +2484,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Concept Drift — where the statistical relationship between input features and target outcomes changes over time after deployment."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Proxy Discrimination occurs when geographic, behavioral, or demographic variables that correlate with protected characteristics (like race) produce the same discriminatory effect as directly using the protected attribute. Being feature-blind does not eliminate this risk.",
       "whyWrong": {
         "A": "",
@@ -2480,6 +2506,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The Domain Expert is at only 5% involvement, meaning the model may be built on incorrect assumptions about what actually causes equipment failures in this environment."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Domain Experts provide the operational knowledge that turns data into meaningful features and validates whether the model's logic makes sense in the real world. At 5%, the Domain Expert cannot validate feature selection, sanity-check model outputs, or flag when the AI is measuring the wrong things — producing a model that is statistically valid but practically wrong.",
       "whyWrong": {
         "A": "Data Scientist burnout is a project management risk, not the primary cause of a model being operationally useless. Dedication level alone does not guarantee domain relevance.",
@@ -2500,6 +2528,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Overfitting — where the model memorized training data patterns and fails to generalize to new credit applicants."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The Black Box problem occurs when a model's internal logic is too complex to interpret, making it impossible to explain why a specific decision was made. This is a central concern in regulated industries where laws require that automated decisions affecting individuals be interpretable.",
       "whyWrong": {
         "A": "Data leakage affects training validity and inflates accuracy metrics. The incident here is about post-deployment explainability, not training process contamination.",
@@ -2520,6 +2550,8 @@ const AI_EVERYONE_SET1 = [
         "D": "AUC is not a valid metric for fraud detection; the team should rely exclusively on the Precision-Recall curve instead."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "AUC measures a classifier's ability to distinguish between classes across all possible thresholds. A score of 1.0 is perfect, 0.5 is random. Model 1's AUC of 0.85 indicates far superior discriminative power compared to Model 2's 0.60, which is barely better than guessing.",
       "whyWrong": {
         "A": "A lower AUC does not indicate conservatism — it indicates weaker discriminative power. Model 2 at 0.60 is close to random guessing and would misclassify fraud and legitimate transactions at a high rate.",
@@ -2540,6 +2572,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The GPS transponders in the affected trucks transmitted incorrect coordinates during the event window."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Narrow AI systems can only act on the data they receive. If city event closures are not part of the real-time data feed, the model has no way to know roads are closed — it will optimize based on what it can see. This is a data integration gap, not a model architecture failure.",
       "whyWrong": {
         "A": "",
@@ -2560,6 +2594,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The model has not been fine-tuned on merger agreements, so domain-specific clause language degrades accuracy as document complexity increases."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The context window defines how many tokens an LLM can actively process in a single interaction. When a document exceeds this limit, earlier content is pushed out. The model can no longer 'see' it, leading to omissions and errors in summaries of later sections — exactly as shown in the exhibit.",
       "whyWrong": {
         "A": "Parameter count determines what knowledge a model encodes during training, not how much of a single document it can read at once. This is a context management issue, not a capacity issue.",
@@ -2580,6 +2616,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Continuous workplace facial surveillance infringes on employee privacy and creates Social Cooling — employees perform artificial engagement behaviors to avoid AI penalties rather than expressing genuine states."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Social Cooling is the behavioral distortion that occurs when people modify their authentic actions because they know they are being monitored and scored. Combined with the fundamental privacy violation of biometric workplace surveillance, this represents the primary systemic ethical risk — not just a model accuracy issue.",
       "whyWrong": {
         "A": "Bandwidth usage is a technical infrastructure concern, not an ethical risk. It does not affect employee rights or behavioral integrity.",
@@ -2600,6 +2638,8 @@ const AI_EVERYONE_SET1 = [
         "D": "1. Model Integration -> 2. Full Production Deployment -> 3. Scale Without Monitoring -> 4. Retrain Only After a Major Incident"
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Responsible AI deployment follows a phased sequence: integrate the model into the system, validate in a controlled pilot, monitor performance continuously in production, and use real-world feedback to drive retraining. Deployment is not the endpoint — it is the beginning of a continuous improvement loop.",
       "whyWrong": {
         "A": "This sequence describes the earlier Data and Training phases of the AI lifecycle, not the Deployment stage.",
@@ -2620,6 +2660,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The AI demonstrated that it had surpassed human-level performance across all cognitive tasks measured by standardized benchmarks."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The Turing Test (1950) defines machine intelligence operationally: if a human evaluator cannot distinguish an AI's responses from a human's during conversation, the machine has demonstrated sufficient intelligence. It is a test of conversational indistinguishability, not consciousness or general capability.",
       "whyWrong": {
         "A": "The Turing Test is specifically a conversational indistinguishability test, not a measure of multi-domain reasoning or task generalization.",
@@ -2640,6 +2682,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Neither machine yet — wait for the AI to update its probability estimates with the next sensor reading cycle before committing the maintenance crew."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Risk prioritization in AI-driven maintenance uses the formula Risk = Probability x Impact. A 90% chance of a Low-impact failure is operationally tolerable. A 20% chance of a Critical failure — one that could halt production or compromise safety — represents a much higher expected cost and must be addressed first.",
       "whyWrong": {
         "A": "",
@@ -2660,6 +2704,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The model suffered from Concept Drift — audience preferences, streaming competition, and theatrical market dynamics had changed significantly since 2010, making the model's patterns obsolete."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Concept Drift occurs when the statistical relationship between inputs and outcomes changes over time. A model trained on pre-streaming, pre-social-media audience behavior from 1992–2010 cannot reliably predict what audiences will pay to see in a transformed theatrical market. Four years without retraining amplifies this drift significantly.",
       "whyWrong": {
         "A": "Feature weight miscalibration would produce consistent errors across all predictions, not specifically cause the model to miss a fundamental industry transformation.",
@@ -2680,6 +2726,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Implementing Retrieval-Augmented Generation to supplement a general model with real-time retrieval from the legal document repository."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Fine-tuning takes a pre-trained model — which already understands language structure and general knowledge — and continues training it on domain-specific data. This is far more compute-efficient than pre-training from scratch and more tailored than RAG alone, making it ideal for a domain-specific assistant with a constrained budget.",
       "whyWrong": {
         "A": "Pre-training from scratch on 50,000 documents would require massive compute and would produce an inferior result compared to fine-tuning, since the model would lack broad language understanding built from internet-scale data.",
@@ -2700,6 +2748,8 @@ const AI_EVERYONE_SET1 = [
         "D": "A synthetic media rendering pipeline used in film production to generate high-fidelity visual effects without physical sets."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Deepfakes use Generative AI — specifically GANs or diffusion models — to synthesize convincing false audio and video. In electoral contexts, they represent a systemic threat because they can fabricate evidence, destroy trust in visual media, and influence public opinion at scale with minimal cost.",
       "whyWrong": {
         "A": "Watermarking is a defensive counter-measure to detect AI-generated content, not the offensive technology itself. It does not describe what the adversary is deploying.",
@@ -2720,6 +2770,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Each system is a Narrow AI optimized for one specific task — intelligence acquired in one domain does not transfer to other domains without separate training."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Narrow AI (ANI) is designed to excel at a specific, bounded task using patterns learned from domain-specific training data. This intelligence is non-transferable: a chest X-ray classifier cannot interpret ECGs because it was never trained on ECG data. The exhibit demonstrates this constraint across all three systems.",
       "whyWrong": {
         "A": "Data drift occurs when a model's production data diverges from its training distribution over time. The near-random cross-task performance shown here reflects the fundamental scope boundary of Narrow AI, not drift.",
@@ -2740,6 +2792,8 @@ const AI_EVERYONE_SET1 = [
         "D": "All cost categories are roughly equal, suggesting AI projects require balanced investment across data, compute, and development functions."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "In real-world AI projects, data preparation — collecting, cleaning, labeling, and validating data — consistently accounts for the largest share of time and budget. The exhibit confirms this pattern: $150K on data versus $50K on compute and $20K on model development.",
       "whyWrong": {
         "A": "",
@@ -2760,6 +2814,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Suppress all braking responses for objects that fall below a fixed confidence score, regardless of object trajectory or proximity to the vehicle."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The core problem is the model's inability to distinguish hazardous from benign objects. Refining the computer vision model with better-labeled training data — adding examples of benign debris correctly labeled as non-threats — improves Precision without compromising the safety Recall the system was designed around.",
       "whyWrong": {
         "A": "Raising the threshold reduces false positives but also increases the risk of missing real hazards. This is a threshold workaround, not a solution — the model still cannot distinguish bags from dangers.",
@@ -2780,6 +2836,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Semi-supervised Learning — which combines a small set of human-labeled customer segments with a large pool of unlabeled transaction data during training."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Unsupervised learning is defined by the absence of labels. The algorithm finds structure — clusters, groupings, or associations — in the raw data itself. Customer segmentation, where the bank does not know in advance how many groups exist or what they look like, is a canonical unsupervised learning use case.",
       "whyWrong": {
         "A": "Supervised learning requires labeled training data — for example, transactions labeled 'churned' or 'retained.' The bank has no predefined labels, so supervised learning cannot be applied here.",
@@ -2800,6 +2858,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Prompt misalignment — the analyst's query was ambiguous, causing the model to interpret the request as asking for hypothetical financial projections."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Hallucination is the tendency of generative AI to produce outputs that are fluent, confident, and structurally correct but factually wrong — not because data is old or retrieval failed, but because the model generates statistically plausible continuations of text without grounding in reality. This is a core limitation of LLMs in high-stakes professional applications.",
       "whyWrong": {
         "A": "",
@@ -2820,6 +2880,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Build a custom fraud detection model that incorporates the firm's proprietary signals and market-specific patterns — these represent competitive advantage that a generic tool cannot replicate."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "When the task is core to the firm's competitive differentiation and depends on proprietary signals unavailable to any vendor, building a custom model is the correct path. A retail banking tool trained on consumer transactions has no access to high-frequency trading microstructure data and will systematically underperform.",
       "whyWrong": {
         "A": "Speed and cost savings justify 'Buy' only when a vendor tool's feature coverage matches the firm's needs. Retail banking transaction patterns are fundamentally different from high-frequency trading signals.",
@@ -2840,6 +2902,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Federated Learning — which would have allowed the model to train on customer data across multiple branches without centralizing sensitive records."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Explainable AI (XAI) refers to methods and tools that make machine learning decisions interpretable to humans. In regulated industries like banking, applicable laws require that automated decisions affecting individuals can be explained. A model that cannot produce explanations violates this requirement.",
       "whyWrong": {
         "A": "RAG is a technique for grounding generative AI outputs in retrieved documents. It does not address the interpretability of a credit decision model's internal logic.",
@@ -2860,6 +2924,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Weights are replaced with rule-based decision thresholds derived from feature importance scores after each training epoch."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Training a neural network is the process of finding the right weights. Through backpropagation, the model calculates how much each weight contributed to the prediction error and adjusts it proportionally using gradient descent. Over many iterations, weights converge toward values that minimize the loss function.",
       "whyWrong": {
         "A": "Weights are not set by experts — they begin at random initialization and are learned entirely from data. Expert involvement is in designing the architecture, not setting individual weight values.",
@@ -2880,6 +2946,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Roll back to the previous version of the moderation model and run both versions in parallel before deciding whether to re-deploy the updated model."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The root cause is the model's inability to distinguish between two related but distinct content categories. The correct fix is targeted retraining with labeled examples that teach the model this distinction. This addresses the source of error, not just its symptoms.",
       "whyWrong": {
         "A": "",
@@ -2900,6 +2968,8 @@ const AI_EVERYONE_SET1 = [
         "D": "A Minimum Viable Product (MVP) — the simplest version of the AI solution that delivers genuine user value and enables real-world validation of core assumptions."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "An MVP deliberately limits scope to the features necessary to deliver value and test hypotheses, without over-investing in capabilities that may not be needed. Covering only the ten most common categories while routing edge cases to humans is a classic MVP pattern: functional, valuable, and deliberately constrained.",
       "whyWrong": {
         "A": "A prototype is typically a non-production technical demonstration used to test feasibility internally. An MVP is deployed to real users to test value assumptions — the key difference is the live user feedback loop.",
@@ -2920,6 +2990,8 @@ const AI_EVERYONE_SET1 = [
         "D": "A system that can independently write, test, and deploy its own software across any programming language and architecture."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "AGI requires general, transferable intelligence — the ability to understand and solve any intellectual problem a human can, without being specifically trained for each task. Excelling at benchmarks like IQ tests or the bar exam reflects narrow optimization, not the fluid, cross-domain reasoning that defines AGI.",
       "whyWrong": {
         "A": "High benchmark scores reflect Narrow AI capability — optimization for specific test formats. AGI requires generalization across all intellectual domains, not performance on predefined assessments.",
@@ -2940,6 +3012,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The relationship between Precision and Recall is unpredictable and cannot be generalized from a single diagnostic use case."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The exhibit demonstrates the classic Precision-Recall trade-off. As the threshold is lowered, the model catches more actual positives (Recall increases) but also flags more false positives (Precision decreases). The two metrics cannot be simultaneously maximized — optimizing one always comes at the cost of the other.",
       "whyWrong": {
         "A": "The exhibit directly contradicts this. As Recall rises from 0.42 to 0.94 across the threshold range, Precision falls from 0.95 to 0.58 — the opposite of the relationship described.",
@@ -2960,6 +3034,8 @@ const AI_EVERYONE_SET1 = [
         "D": "AI can replace all existing rule-based security controls with a fully autonomous defense system that operates without human oversight or escalation."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "AI's core value in cybersecurity is anomaly detection — learning a baseline of normal behavior and flagging deviations that no rule-based system could anticipate. Zero-Day threats, by definition, have no prior signatures, making pattern-learning AI the only tool capable of detecting them.",
       "whyWrong": {
         "A": "",
@@ -2980,6 +3056,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Hyperparameter Tuning — adjusting model training parameters such as learning rate and batch size to optimize generation quality."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Prompt Engineering is the practice of crafting, structuring, and iterating on inputs given to a generative AI model to improve output quality without modifying the model itself. The exhibit shows how progressively more structured prompts systematically improved editorial approval rates from 41% to 91%.",
       "whyWrong": {
         "A": "Fine-tuning modifies the model's weights using additional training data. The team in the exhibit is changing their prompts while the underlying model stays the same — no model retraining is involved.",
@@ -3000,6 +3078,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The project plan lacked Change Management and User Experience design — operators were not engaged in design, trained adequately, or given a system they could trust and use intuitively."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "AI projects fail from adoption failure as often as from technical failure. A 96% accurate model that operators do not trust or understand will never generate business value. Change Management (engaging operators early, building buy-in) and UX design (making the interface intuitive) are critical non-technical success factors.",
       "whyWrong": {
         "A": "96% accuracy is strong for industrial inspection. The failure was not technical — operators labelled the system 'unreliable' based on distrust and poor usability, not actual performance evidence.",
@@ -3020,6 +3100,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Participant 4: 'Natural Language Processing' — because Deep Learning was primarily developed to solve NLP tasks like translation and text generation."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The correct hierarchy is: Artificial Intelligence -> Machine Learning -> Deep Learning. Machine Learning is the broader field of algorithms that learn from data. Deep Learning is a specific category within Machine Learning that uses multi-layered neural networks.",
       "whyWrong": {
         "A": "Data Science is an interdisciplinary field that uses AI and statistical tools, but it is not a parent category of Machine Learning in the AI capability taxonomy.",
@@ -3040,6 +3122,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Data Residency — a contractual or regulatory requirement specifying where data must be physically stored, which addresses location but does not determine which jurisdiction's laws govern its use."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Data Sovereignty is the legal principle that data generated within or collected from a specific nation falls under that nation's jurisdiction and regulatory authority. GDPR is an expression of EU data sovereignty — it applies based on where data subjects are located, not where the company operating the system is headquartered.",
       "whyWrong": {
         "A": "",
@@ -3060,6 +3144,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Student 4: 'Three forces converged simultaneously: the explosion of Big Data, the availability of massive parallel compute through GPUs, and advances in neural network architectures that could leverage both.'"
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The AI Renaissance — beginning around 2012 with AlexNet's breakthrough on ImageNet — was driven by the convergence of three enabling conditions: the availability of massive labeled datasets (Big Data), GPU hardware that made parallel computation affordable, and neural network architectures (deep learning) that could exploit both.",
       "whyWrong": {
         "A": "No such regulatory mandate existed. AI adoption was driven by technological and economic forces, not government requirements.",
@@ -3080,6 +3166,8 @@ const AI_EVERYONE_SET1 = [
         "D": "No — the system should be taken offline and recalibrated before any further inventory decisions are made, since a score below 0.50 indicates the model is non-functional."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Confidence scores represent the model's certainty about its own prediction. A score of 0.45 is below the system's defined threshold of 0.75 and indicates meaningful uncertainty. The responsible action is to escalate to human review rather than trigger an automated reorder on an uncertain detection.",
       "whyWrong": {
         "A": "The system's threshold is 0.75, not 0.40. Overriding defined thresholds based on informal reasoning undermines the governance structure the AI system was built around.",
@@ -3100,6 +3188,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Data Normalization — rescaling numerical variables to a standard range so that no single feature dominates the model's optimization process."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Feature Engineering is the process of using domain knowledge to transform raw data into features that better represent the underlying problem to the model. Creating 'days since last purchase,' a support contact flag, and a purchase value ratio are all classic examples of engineering new features from existing data.",
       "whyWrong": {
         "A": "Data Augmentation creates new synthetic training samples (e.g., flipping images or paraphrasing text). The team is creating new variable definitions from existing records, not generating new data samples.",
@@ -3120,6 +3210,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Reinforcement Learning — the agent learns to maximize cumulative reward by taking actions in the game environment and receiving feedback signals after each episode."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Reinforcement Learning is defined by the agent-environment interaction loop: the agent takes actions, the environment returns a reward signal, and the agent updates its policy to maximize future rewards. The exhibit shows exactly this: reward shaping guiding the agent from random behavior to consistent wins over 200 episodes.",
       "whyWrong": {
         "A": "Supervised Learning requires a static labeled dataset of correct answers. The game agent learns from live interaction with the environment, not from pre-recorded correct move labels.",
@@ -3140,6 +3232,8 @@ const AI_EVERYONE_SET1 = [
         "D": "The client's aesthetic preferences biased the model's outputs through reinforcement signals that were incorporated during the firm's prior sessions with the tool."
       },
       "correct": "A",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Generative AI models learn to produce outputs statistically consistent with their training data. A model trained on design portfolios and architectural photography optimizes for visual appeal — it has no inherent understanding of physics, load distribution, or material science unless those constraints are explicitly part of its training. This is a domain grounding failure, a variant of hallucination.",
       "whyWrong": {
         "A": "",
@@ -3160,6 +3254,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Artificial General Intelligence (AGI) — a system that can match human performance on any cognitive task without task-specific pre-training."
       },
       "correct": "C",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The philosopher is describing ASI — Artificial Superintelligence — a theoretical system that goes beyond matching human intelligence (AGI) to surpassing it across all domains. ASI is most often associated with existential AI risk discussions, because a system smarter than all humans in every domain would represent a fundamental shift in the relationship between human and machine intelligence.",
       "whyWrong": {
         "A": "A self-improving infrastructure stack describes recursive AI improvement architectures — a component of ASI theory — but is not itself a complete definition of superintelligence.",
@@ -3180,6 +3276,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Monitoring audits developer productivity and sprint velocity; the data indicates the engineering team needs to accelerate its release cadence."
       },
       "correct": "B",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "The AI lifecycle's Monitoring phase tracks both model performance metrics (click-through rate declining from 4.2% to 2.1%) and data health indicators (PSI rising from 0.08 to 0.38 — a critical drift signal). Together these confirm the model's training distribution no longer matches current user behavior. Retraining on recent data is the indicated action.",
       "whyWrong": {
         "A": "Marketing campaign metrics are business analytics, not AI model monitoring. The exhibit tracks model-specific indicators — PSI and prediction performance.",
@@ -3200,6 +3298,8 @@ const AI_EVERYONE_SET1 = [
         "D": "Use the AI's output as a confidential signal that prompts an HR lead to initiate a supportive, private conversation to understand the manager's current experience and needs."
       },
       "correct": "D",
+      "answered": false,
+      "userAnswer": null,
       "explanation": "Responsible AI treats model outputs as signals for human action, not automated verdicts. The AI identified a risk pattern — but the appropriate response is to empower an HR professional to investigate with empathy and care, not to act mechanically. This preserves human judgment, protects employee dignity, and uses AI as an augmentation tool, not a decision-maker.",
       "whyWrong": {
         "A": "Acting on a prediction by attaching a performance clause is both an ethical failure and a practical one — it could damage the relationship and trigger the very resignation it is trying to prevent.",
